@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTTH</title>
+</head>
+
+<body>
+
+    <script>
+        const players = [
+            ["Nguyen Van A", 10, "FW"],
+            ["Tran Van B", 5, "MF"],
+            ["Le Van C", 2, "DF"],
+            ["Pham Van D", 12, "FW"],
+            ["Hoang Van E", 0, "GK"],
+            ["Dang Van F", 7, "MF"]
+        ];
+        function listPlayers() {
+            let output = "=> DANH SÁCH CẦU THỦ:\n";
+
+            players.forEach(function (player) {
+                output += "- " + player[0] +
+                    " (" + player[2] + "): " +
+                    player[1] + " bàn thắng\n";
+            });
+
+            alert(output);
+        }
+        function findPlayer() {
+            let name = prompt("Nhập tên cầu thủ cần tìm:");
+            if (!name) return;
+
+            let player = players.find(function (p) {
+                return p[0].toLowerCase() === name.toLowerCase();
+            });
+
+            if (player) {
+                alert(
+                    "Tìm thấy:\n" +
+                    "Tên: " + player[0] + "\n" +
+                    "Vị trí: " + player[2] + "\n" +
+                    "Số bàn: " + player[1]
+                );
+            } else {
+                alert("Không tìm thấy cầu thủ nào với tên đó.");
+            }
+        }
+        function filterByPosition() {
+            let position = prompt("Nhập vị trí muốn lọc (FW/MF/DF/GK):");
+            if (!position) return;
+
+            position = position.toUpperCase();
+
+            let filtered = players.filter(function (p) {
+                return p[2] === position;
+            });
+
+            if (filtered.length === 0) {
+                alert("Không có cầu thủ nào ở vị trí " + position);
+            } else {
+                let output = "=> KẾT QUẢ LỌC VỊ TRÍ " + position + ":\n";
+
+                filtered.forEach(function (p) {
+                    output += "- " + p[0] +
+                        " (" + p[1] + " bàn)\n";
+                });
+
+                alert(output);
+            }
+        }
+        function totalGoals() {
+            let total = players.reduce(function (sum, p) {
+                return sum + p[1];
+            }, 0);
+
+            alert("=> Tổng số bàn thắng toàn đội: " + total + " bàn");
+        }
+        function checkPerformance() {
+            let message = "";
+
+            if (players.some(function (p) { return p[1] === 0; })) {
+                message += "Có cầu thủ chưa ghi bàn.\n";
+            }
+
+            if (players.every(function (p) { return p[1] > 0; })) {
+                message += "Tất cả cầu thủ đều đã ghi bàn.\n";
+            }
+
+            if (message === "") {
+                message = "Không có thông tin đặc biệt.";
+            }
+
+            alert(message);
+        }
+        function main() {
+            let choice;
+
+            do {
+                let menu = `
+=== FOOTBALL ANALYTICS MENU ===
+1. Xem danh sách
+2. Tìm kiếm
+3. Lọc theo vị trí
+4. Tổng bàn thắng
+5. Kiểm tra hiệu suất
+0. Thoát
+
+Bạn chọn:
+`;
+
+                choice = prompt(menu);
+
+                if (choice === null) choice = "0";
+
+                switch (choice) {
+                    case "1":
+                        listPlayers();
+                        break;
+                    case "2":
+                        findPlayer();
+                        break;
+                    case "3":
+                        filterByPosition();
+                        break;
+                    case "4":
+                        totalGoals();
+                        break;
+                    case "5":
+                        checkPerformance();
+                        break;
+                    case "0":
+                        alert("=> Hẹn gặp lại!");
+                        break;
+                    default:
+                        alert("Lựa chọn không hợp lệ!");
+                }
+
+            } while (choice !== "0");
+        }
+
+        main();
+
+    </script>
+
+</body>
+
+</html>
